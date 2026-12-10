@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula BANCO</title>
+
+     <style>
+        html,body{
+               width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 0;
+        }
+        .box{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 16%;
+            /* background-color: cadetblue; */
+            margin-bottom:5px ;
+        }
+        img{
+            height: 100%;
+            
+        }
+    </style>
+
+  <script>
+    function Enviar(){
+        var HAMB = document.getElementById("op1").value;
+        var REFRI = document.getElementById("op2").value;
+        var FRITAS = document.getElementById("op3").value;
+        var COMB = document.getElementById("op4").value;
+        var NOME = document.getElementById("op5").value;
+
+        fetch(`/save/${HAMB}/${REFRI}/${FRITAS}/${COMB}/'${NOME}'`)
+        .then(res => res.text())
+        .then(dados =>{
+            alert(dados);
+        })
+    }
+  </script>
+</head>
+
+<body>
+
+
+  <div class="box">
+    <img src="./image/HAMB.png">
+    <input type="number" id="op1">
+  </div>
+  
+  <div class="box">
+    <img src="./image/REFRI.webp">
+    <input type="number" id="op2">
+  </div>
+
+  <div class="box">
+    <img src="./image/FRITAS.png">
+    <input type="number" id="op3">
+  </div>
+
+  <div class="box">
+    <img src="./image/COMBO.png">
+    <input type="number" id="op4">
+  </div>
+  <div class="box">
+    
+    <input type="text" id="op5">
+  </div>
+
+  <div class="box">
+    
+    <button onclick="Enviar()">Enviar</button>
+  </div>
+
+
+</body>
+</html>
